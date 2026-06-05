@@ -1,0 +1,1581 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>株式会社ケイズホーム お手続きポータル</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- html2pdf.js -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Kiwi+Maru:wght@400;500&family=Noto+Sans+JP:wght@400;500;700&display=swap');
+        body {
+            font-family: 'Noto Sans JP', sans-serif;
+            background-color: #f4f7f6;
+        }
+        .title-font {
+            font-family: 'Kiwi Maru', 'Noto Sans JP', sans-serif;
+        }
+        /* フェードインアニメーション */
+        .fade-in {
+            animation: fadeIn 0.3s ease-out forwards;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="text-gray-800 min-h-screen pb-12">
+
+    <!-- ヘッダー -->
+    <header class="bg-emerald-600 text-white shadow-md">
+        <div class="max-w-4xl mx-auto px-4 py-6 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('portal')">
+                <svg class="w-10 h-10 text-emerald-100" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+                    <polyline points="9 22 9 12 15 12 15 22"></polyline>
+                </svg>
+                <div>
+                    <h1 class="text-xl md:text-2xl font-bold title-font tracking-wide">ケイズホーム ご入居者様サポート</h1>
+                    <p class="text-xs text-emerald-100 mt-0.5">入居時から退去時までのお手続きをオンラインで完結</p>
+                </div>
+            </div>
+            <button onclick="switchTab('portal')" class="bg-emerald-700 hover:bg-emerald-800 text-white text-xs px-4 py-2 rounded-xl border border-emerald-500 flex items-center gap-1.5 transition">
+                <i class="fa-solid fa-house"></i> ポータルへ戻る
+            </button>
+        </div>
+    </header>
+
+    <main class="max-w-4xl mx-auto px-4 mt-6">
+
+        <!-- 【ポータル選択画面】 -->
+        <div id="portalSec" class="fade-in space-y-6">
+            <div class="bg-gradient-to-r from-emerald-500 to-teal-600 rounded-3xl p-6 md:p-8 text-white shadow-lg text-center md:text-left relative overflow-hidden">
+                <div class="relative z-10 max-w-xl">
+                    <h2 class="text-2xl md:text-3xl font-bold title-font mb-2">ケイズホームご入居者様専用窓口</h2>
+                    <p class="text-sm text-emerald-50 opacity-90 leading-relaxed mb-4">お部屋での快適な暮らしをサポートするためのオンライン受付です。入居時、入居中、退去時のお手続きをこちらから選んでお進みください。</p>
+                </div>
+                <!-- お洒落な家の背景SVG -->
+                <svg class="absolute right-4 bottom-0 w-32 h-32 text-emerald-400 opacity-20 hidden md:block" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
+                    <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+                    <circle cx="9" cy="7" r="4"></circle>
+                    <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
+                </svg>
+            </div>
+
+            <!-- 選択カード一覧 -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- 1. 入居時室内傷等確認シート -->
+                <div onclick="switchTab('insCheck')" class="bg-white rounded-2xl p-6 shadow-md border border-gray-100 hover:border-emerald-300 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 bg-emerald-100 text-emerald-600 rounded-xl flex items-center justify-center text-xl font-bold mb-4 group-hover:bg-emerald-600 group-hover:text-white transition-all duration-300">
+                            <i class="fa-solid fa-camera-retro"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">① 【入居時】<br>お部屋の傷・不具合ご報告</h3>
+                        <p class="text-xs text-gray-500 leading-relaxed">ご入居時のトラブル防止のため、室内で見つかった傷・汚れを写真付きで事前に管理会社へ申告・登録します。</p>
+                    </div>
+                    <span class="text-xs text-emerald-600 font-bold flex items-center gap-1 mt-4 group-hover:translate-x-1 transition-transform">
+                        手続きをはじめる <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+                </div>
+
+                <!-- 2. 入居中トラブル相談窓口 -->
+                <div onclick="switchTab('inTrouble')" class="bg-white rounded-2xl p-6 shadow-md border border-gray-100 hover:border-emerald-300 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 bg-sky-100 text-sky-600 rounded-xl flex items-center justify-center text-xl font-bold mb-4 group-hover:bg-sky-600 group-hover:text-white transition-all duration-300">
+                            <i class="fa-solid fa-wrench"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">② 【入居中】<br>お困りごと・設備相談窓口</h3>
+                        <p class="text-xs text-gray-500 leading-relaxed">カギの紛失、水漏れなどの緊急トラブル相談先、およびお部屋の不具合についてのお問い合わせフォームです。</p>
+                    </div>
+                    <span class="text-xs text-sky-600 font-bold flex items-center gap-1 mt-4 group-hover:translate-x-1 transition-transform">
+                        相談窓口をみる <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+                </div>
+
+                <!-- 3. 解約通知書提出 -->
+                <div onclick="switchTab('leaseCancel')" class="bg-white rounded-2xl p-6 shadow-md border border-gray-100 hover:border-emerald-300 hover:shadow-xl hover:-translate-y-1 transition-all duration-300 cursor-pointer flex flex-col justify-between group">
+                    <div>
+                        <div class="w-12 h-12 bg-amber-100 text-amber-600 rounded-xl flex items-center justify-center text-xl font-bold mb-4 group-hover:bg-amber-600 group-hover:text-white transition-all duration-300">
+                            <i class="fa-solid fa-file-contract"></i>
+                        </div>
+                        <h3 class="text-lg font-bold text-gray-800 mb-2">③ 【退去時】<br>賃貸借契約の解約通知手続き</h3>
+                        <p class="text-xs text-gray-500 leading-relaxed">退去が決まった際の解約届出（退去予告）です。スマホ画面上での簡易電子署名機能を備え、即座に受付可能です。</p>
+                    </div>
+                    <span class="text-xs text-amber-600 font-bold flex items-center gap-1 mt-4 group-hover:translate-x-1 transition-transform">
+                        解約通知を送る <i class="fa-solid fa-arrow-right"></i>
+                    </span>
+                </div>
+            </div>
+
+            <!-- サポート窓口インフォ -->
+            <div class="bg-white p-5 rounded-2xl border border-gray-100 text-center shadow-sm">
+                <p class="text-xs text-gray-500">お電話でのお問い合わせ・ご連絡</p>
+                <p class="text-lg font-bold text-emerald-800 mt-1 flex flex-col sm:flex-row items-center justify-center gap-1 sm:gap-3">
+                    <span><i class="fa-solid fa-user-tie text-emerald-600 mr-1"></i>担当：後藤</span>
+                    <a href="tel:08048766753" class="hover:underline flex items-center gap-1">
+                        <i class="fa-solid fa-phone text-emerald-600"></i> 080-4876-6753
+                    </a>
+                </p>
+                <p class="text-xs text-emerald-700 font-semibold mt-1">受付時間：9:00〜17:00（定休：土日祝他）</p>
+                <p class="text-[10px] text-gray-400 mt-1">※不在時はこちらから折り返しお電話いたします。</p>
+            </div>
+        </div>
+
+        <!-- 【① 入居時傷確認シート】 -->
+        <div id="insCheckSec" class="fade-in space-y-6 hidden">
+            <div class="bg-emerald-50 rounded-2xl p-5 border border-emerald-100">
+                <h2 class="text-lg font-bold text-emerald-800 flex items-center gap-2 mb-2">
+                    <i class="fa-solid fa-camera"></i> 【入居時】お部屋の傷・不具合ご報告
+                </h2>
+                <p class="text-xs text-gray-600 leading-relaxed">
+                    ご入居されたお部屋に、元々あった傷、汚れ、または不具合（動作不良等）がある場合は、こちらからすべて撮影・登録して報告書を作成してください。退去時の原状回復トラブルを未然に防ぎます。
+                </p>
+            </div>
+
+            <!-- 物件情報入力 -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+                <h3 class="text-md font-bold text-gray-800 border-b border-gray-100 pb-3 mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-house-user text-emerald-500"></i> 物件・ご契約者情報
+                </h3>
+                <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">物件名 <span class="text-red-500 text-xs">必須</span></label>
+                        <input type="text" id="propName" placeholder="例：フラワーハイツ" class="w-full px-3.5 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition">
+                        <p class="text-[10px] text-gray-400 mt-1 leading-tight">※戸建の場合はご住所を入力してください。</p>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">号室 <span class="text-red-500 text-xs">必須</span></label>
+                        <input type="text" id="roomNo" placeholder="例：201" class="w-full px-3.5 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition">
+                        <p class="text-[10px] text-gray-400 mt-1 leading-tight">※戸建の場合は「000」と記載してください。</p>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">ご契約者名 <span class="text-red-500 text-xs">必須</span></label>
+                        <input type="text" id="contractor" placeholder="例：山田 太郎" class="w-full px-3.5 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">入居日 <span class="text-red-500 text-xs">必須</span></label>
+                        <input type="date" id="moveInDate" class="w-full px-3.5 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-emerald-500 focus:border-emerald-500 outline-none transition">
+                    </div>
+                </div>
+
+                <!-- 本人確認チェック -->
+                <div class="pt-4 mt-4 border-t border-gray-100">
+                    <label class="inline-flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox" id="identityConfirm" class="rounded border-gray-300 text-emerald-600 focus:ring-emerald-500 h-4.5 w-4.5 transition cursor-pointer">
+                        <span class="text-xs font-semibold text-gray-700">ご契約者様ご本人であることを確認しました。 <span class="text-red-500 text-xs">必須</span></span>
+                    </label>
+                </div>
+            </div>
+
+            <!-- 不具合箇所追加フォーム -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+                <h3 class="text-md font-bold text-gray-800 border-b border-gray-100 pb-3 mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-camera-retro text-emerald-500"></i> 指摘箇所の登録・写真添付
+                </h3>
+                
+                <div class="space-y-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-2">確認した場所</label>
+                        <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2" id="insLocationGroup">
+                            <button type="button" onclick="selectInsLocation('玄関')" class="ins-loc-btn py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-lg hover:bg-emerald-50 hover:border-emerald-300 transition text-center font-medium">玄関</button>
+                            <button type="button" onclick="selectInsLocation('廊下')" class="ins-loc-btn py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-lg hover:bg-emerald-50 hover:border-emerald-300 transition text-center font-medium">廊下</button>
+                            <button type="button" onclick="selectInsLocation('リビング')" class="ins-loc-btn py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-lg hover:bg-emerald-50 hover:border-emerald-300 transition text-center font-medium">リビング</button>
+                            <button type="button" onclick="selectInsLocation('キッチン')" class="ins-loc-btn py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-lg hover:bg-emerald-50 hover:border-emerald-300 transition text-center font-medium">キッチン</button>
+                            <button type="button" onclick="selectInsLocation('洋室')" class="ins-loc-btn py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-lg hover:bg-emerald-50 hover:border-emerald-300 transition text-center font-medium">洋室</button>
+                            <button type="button" onclick="selectInsLocation('和室')" class="ins-loc-btn py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-lg hover:bg-emerald-50 hover:border-emerald-300 transition text-center font-medium">和室</button>
+                            <button type="button" onclick="selectInsLocation('洗面所')" class="ins-loc-btn py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-lg hover:bg-emerald-50 hover:border-emerald-300 transition text-center font-medium">洗面所</button>
+                            <button type="button" onclick="selectInsLocation('浴室')" class="ins-loc-btn py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-lg hover:bg-emerald-50 hover:border-emerald-300 transition text-center font-medium">浴室</button>
+                            <button type="button" onclick="selectInsLocation('トイレ')" class="ins-loc-btn py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-lg hover:bg-emerald-50 hover:border-emerald-300 transition text-center font-medium">トイレ</button>
+                            <button type="button" onclick="selectInsLocation('バルコニー')" class="ins-loc-btn py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-lg hover:bg-emerald-50 hover:border-emerald-300 transition text-center font-medium">バルコニー</button>
+                            <button type="button" onclick="selectInsLocation('その他')" class="ins-loc-btn py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-lg hover:bg-emerald-50 hover:border-emerald-300 transition text-center font-medium">その他</button>
+                        </div>
+                        <input type="text" id="insCustomLoc" placeholder="具体的な場所（例：廊下天井）" class="hidden mt-2 w-full px-3 py-2 text-sm border border-gray-300 rounded-lg outline-none focus:ring-1 focus:ring-emerald-500">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">不具合箇所の写真</label>
+                        <div class="flex flex-col sm:flex-row gap-4 items-start">
+                            <label class="w-full sm:w-auto flex flex-col items-center justify-center px-4 py-4 bg-white rounded-xl border-2 border-dashed border-gray-300 cursor-pointer hover:border-emerald-500 hover:bg-emerald-50/20 transition text-center group">
+                                <i class="fa-solid fa-camera text-xl text-gray-400 group-hover:text-emerald-500 transition mb-1"></i>
+                                <span class="text-xs font-semibold text-gray-600">写真を撮影・選択</span>
+                                <input type="file" id="insPhoto" accept="image/*" capture="environment" class="hidden" onchange="previewSelectedImage(this, 'insPreview', 'insPreviewBox')">
+                            </label>
+                            <div id="insPreviewBox" class="hidden relative w-24 h-24 rounded-xl overflow-hidden border border-gray-200 bg-gray-50 shadow-inner">
+                                <img id="insPreview" src="" alt="プレビュー" class="w-full h-full object-cover">
+                                <button type="button" onclick="clearSelectedImage('insPhoto', 'insPreview', 'insPreviewBox')" class="absolute top-1 right-1 bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center shadow hover:bg-red-600 transition"><i class="fa-solid fa-xmark text-[10px]"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">指摘内容の詳細</label>
+                        <textarea id="insDetail" rows="2" placeholder="不具合の具体的な内容（例: フローリングに幅約2cm、深さ約2mmのえぐれ傷あり。）" class="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-1 focus:ring-emerald-500 outline-none transition"></textarea>
+                    </div>
+
+                    <button type="button" onclick="addInsItem()" class="px-5 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl text-sm shadow flex items-center gap-1.5 transition">
+                        <i class="fa-solid fa-plus"></i> リストに追加する
+                    </button>
+                </div>
+            </div>
+
+            <!-- 指摘リスト一覧 -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+                <h3 class="text-md font-bold text-gray-800 border-b border-gray-100 pb-3 mb-4 flex items-center justify-between">
+                    <span><i class="fa-solid fa-list text-emerald-500 mr-1"></i> 登録された指摘リスト</span>
+                    <span id="insCount" class="text-xs text-gray-500">合計 0 件</span>
+                </h3>
+                <div id="insEmptyMsg" class="py-10 text-center text-gray-400 text-sm">
+                    <i class="fa-solid fa-folder-open text-3xl mb-2 text-gray-300 block"></i>
+                    現在、指摘箇所はありません。
+                </div>
+                <div id="insList" class="space-y-3 hidden"></div>
+            </div>
+
+            <div class="text-center pt-2">
+                <button onclick="generateInsReport()" class="px-10 py-3.5 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-700 hover:to-teal-700 text-white font-bold rounded-2xl shadow-md transition flex items-center gap-2 mx-auto">
+                    <i class="fa-solid fa-file-pdf"></i> 報告メールを作成する
+                </button>
+            </div>
+        </div>
+
+        <!-- 【② 入居中お困りごと相談】 -->
+        <div id="inTroubleSec" class="fade-in space-y-6 hidden">
+            <!-- いえらぶ安心サポート24の案内 -->
+            <div class="bg-sky-50 rounded-2xl p-6 border border-sky-100 shadow-sm">
+                <div class="flex flex-col md:flex-row gap-5 items-center">
+                    <div class="flex-1">
+                        <span class="bg-sky-500 text-white text-[10px] px-2.5 py-1 rounded-full font-bold uppercase tracking-wide">24時間緊急駆け付けサービス</span>
+                        <h2 class="text-xl font-bold text-sky-950 mt-2 flex items-center gap-1.5">
+                            <i class="fa-solid fa-phone-volume text-sky-600 animate-pulse"></i> いえらぶ安心サポート24
+                        </h2>
+                        <p class="text-xs text-sky-900 mt-2 leading-relaxed font-medium">
+                            ご契約時に「いえらぶ安心サポート24」にご加入されているお客様は、日常生活での突然のトラブル時、以下の24時間年中無休ダイヤルをご利用いただけます。
+                        </p>
+                        <div class="mt-4 grid grid-cols-2 gap-3 text-xs text-sky-900">
+                            <div class="bg-white p-2.5 rounded-xl border border-sky-100 flex items-center gap-2">
+                                <i class="fa-solid fa-key text-sky-600 text-sm"></i>
+                                <span>カギの紛失・開錠</span>
+                            </div>
+                            <div class="bg-white p-2.5 rounded-xl border border-sky-100 flex items-center gap-2">
+                                <i class="fa-solid fa-droplet text-sky-600 text-sm"></i>
+                                <span>水回りの詰まり・水漏れ</span>
+                            </div>
+                            <div class="bg-white p-2.5 rounded-xl border border-sky-100 flex items-center gap-2">
+                                <i class="fa-solid fa-bolt text-sky-600 text-sm"></i>
+                                <span>電気・ガスなどの設備不具合</span>
+                            </div>
+                            <div class="bg-white p-2.5 rounded-xl border border-sky-100 flex items-center gap-2">
+                                <i class="fa-solid fa-cubes text-sky-600 text-sm"></i>
+                                <span>窓ガラスの破損</span>
+                            </div>
+                        </div>
+                        <p class="text-[10px] text-sky-700/80 mt-3">※出張費用および60分までの応急措置作業費は無料です（交換部品代等実費が発生する場合あり）。</p>
+                    </div>
+                    
+                    <div class="w-full md:w-60 bg-white p-4 rounded-2xl border border-sky-200 text-center flex flex-col justify-between h-full shadow-inner">
+                        <p class="text-xs font-bold text-sky-950">サポート24緊急コールセンター</p>
+                        <a href="tel:0120237125" class="block bg-sky-600 hover:bg-sky-700 text-white font-bold py-2.5 rounded-xl mt-2 text-md shadow transition">
+                            <i class="fa-solid fa-phone mr-1"></i> 0120-237-125
+                        </a>
+                        <p class="text-[9px] text-gray-400 mt-2">（24時間受付・年中無休）</p>
+                        <div class="border-t border-sky-100 pt-2 mt-2">
+                            <a href="https://ielove-partners.co.jp/tenant/support/as24/" target="_blank" class="text-[10px] text-sky-600 hover:underline font-bold flex items-center justify-center gap-1">
+                                サービス詳細をWEBで見る <i class="fa-solid fa-chevron-right text-[8px]"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- その他のお困りごとフォーム -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+                <div class="border-b border-gray-100 pb-3 mb-4">
+                    <span class="bg-gray-100 text-gray-600 text-[10px] px-2.5 py-1 rounded-full font-bold">メール報告窓口</span>
+                    <h3 class="text-lg font-bold text-gray-800 mt-1 flex items-center gap-2">
+                        <i class="fa-solid fa-envelope-open-text text-sky-500"></i> 管理窓口（その他のお困りごと）
+                    </h3>
+                    <p class="text-xs text-gray-500 mt-1">24時間サポート対象外の軽微な修繕や設備破損、お住まいのお悩みは、下記からお写真付きでケイズホームまでお寄せください。</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">物件名 <span class="text-red-500 text-xs">必須</span></label>
+                        <input type="text" id="trbProp" placeholder="例：フラワーハイツ" class="w-full px-3.5 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-sky-500 focus:border-sky-500 outline-none transition">
+                        <p class="text-[10px] text-gray-400 mt-1 leading-tight">※戸建の場合はご住所を入力してください。</p>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">号室 <span class="text-red-500 text-xs">必須</span></label>
+                        <input type="text" id="trbRoom" placeholder="例：201" class="w-full px-3.5 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-sky-500 focus:border-sky-500 outline-none transition">
+                        <p class="text-[10px] text-gray-400 mt-1 leading-tight">※戸建の場合は「000」と記載してください。</p>
+                    </div>
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">ご契約者名 / 登録入居者名 <span class="text-red-500 text-xs">必須</span></label>
+                        <input type="text" id="trbName" placeholder="例：山田 太郎" class="w-full px-3.5 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-sky-500 focus:border-sky-500 outline-none transition">
+                    </div>
+                </div>
+
+                <div class="border-t border-gray-100 pt-4 mb-4">
+                    <label class="inline-flex items-center gap-2 cursor-pointer">
+                        <input type="checkbox" id="trbIdentity" class="rounded border-gray-300 text-sky-600 focus:ring-sky-500 h-4.5 w-4.5 transition cursor-pointer">
+                        <span class="text-xs font-semibold text-gray-700">ご契約者様、または登録入居者様本人であることを確認しました。 <span class="text-red-500 text-xs">必須</span></span>
+                    </label>
+                </div>
+
+                <!-- トラブル内容登録 -->
+                <div class="space-y-4 pt-2 border-t border-gray-100">
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-2">確認・不具合のある場所</label>
+                        <div class="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-2" id="trbLocationGroup">
+                            <button type="button" onclick="selectTrbLocation('玄関')" class="trb-loc-btn py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-lg hover:bg-sky-50 hover:border-sky-300 transition text-center font-medium">玄関</button>
+                            <button type="button" onclick="selectTrbLocation('廊下')" class="trb-loc-btn py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-lg hover:bg-sky-50 hover:border-sky-300 transition text-center font-medium">廊下</button>
+                            <button type="button" onclick="selectTrbLocation('リビング')" class="trb-loc-btn py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-lg hover:bg-sky-50 hover:border-sky-300 transition text-center font-medium">リビング</button>
+                            <button type="button" onclick="selectTrbLocation('キッチン')" class="trb-loc-btn py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-lg hover:bg-sky-50 hover:border-sky-300 transition text-center font-medium">キッチン</button>
+                            <button type="button" onclick="selectTrbLocation('洋室')" class="trb-loc-btn py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-lg hover:bg-sky-50 hover:border-sky-300 transition text-center font-medium">洋室</button>
+                            <button type="button" onclick="selectTrbLocation('和室')" class="trb-loc-btn py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-lg hover:bg-sky-50 hover:border-sky-300 transition text-center font-medium">和室</button>
+                            <button type="button" onclick="selectTrbLocation('洗面所')" class="trb-loc-btn py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-lg hover:bg-sky-50 hover:border-sky-300 transition text-center font-medium">洗面所</button>
+                            <button type="button" onclick="selectTrbLocation('浴室')" class="trb-loc-btn py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-lg hover:bg-sky-50 hover:border-sky-300 transition text-center font-medium">浴室</button>
+                            <button type="button" onclick="selectTrbLocation('トイレ')" class="trb-loc-btn py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-lg hover:bg-sky-50 hover:border-sky-300 transition text-center font-medium">トイレ</button>
+                            <button type="button" onclick="selectTrbLocation('バルコニー')" class="trb-loc-btn py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-lg hover:bg-sky-50 hover:border-sky-300 transition text-center font-medium">バルコニー</button>
+                            <button type="button" onclick="selectTrbLocation('その他')" class="trb-loc-btn py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-lg hover:bg-sky-50 hover:border-sky-300 transition text-center font-medium">その他</button>
+                        </div>
+                        <input type="text" id="trbCustomLoc" placeholder="具体的な場所を入力" class="hidden mt-2 w-full px-3 py-2 text-sm border border-gray-300 rounded-lg outline-none focus:ring-1 focus:ring-sky-500">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">現在の写真</label>
+                        <div class="bg-sky-50 rounded-xl p-3 border border-sky-100 mb-3 text-xs text-sky-900 leading-relaxed font-medium">
+                            <i class="fa-solid fa-circle-info text-sky-600 mr-1"></i>
+                            エアコン、給湯器、換気扇等の設備トラブルの場合は、機器本体に貼られている<strong>製品のメーカー型番や品番がわかるシール・プレートの写真</strong>を撮影してお送りいただけますと、スムーズにメーカー手配や部品確認を行うことが可能です。可能であればご協力をお願いいたします。
+                        </div>
+                        <div class="flex flex-col sm:flex-row gap-4 items-start">
+                            <label class="w-full sm:w-auto flex flex-col items-center justify-center px-4 py-4 bg-white rounded-xl border-2 border-dashed border-gray-300 cursor-pointer hover:border-sky-500 hover:bg-sky-50/20 transition text-center group">
+                                <i class="fa-solid fa-camera text-xl text-gray-400 group-hover:text-sky-500 transition mb-1"></i>
+                                <span class="text-xs font-semibold text-gray-600">写真を選択する</span>
+                                <input type="file" id="trbPhoto" accept="image/*" capture="environment" class="hidden" onchange="previewSelectedImage(this, 'trbPreview', 'trbPreviewBox')">
+                            </label>
+                            <div id="trbPreviewBox" class="hidden relative w-24 h-24 rounded-xl overflow-hidden border border-gray-200 bg-gray-50 shadow-inner">
+                                <img id="trbPreview" src="" alt="プレビュー" class="w-full h-full object-cover">
+                                <button type="button" onclick="clearSelectedImage('trbPhoto', 'trbPreview', 'trbPreviewBox')" class="absolute top-1 right-1 bg-red-500 text-white rounded-full w-5 h-5 flex items-center justify-center shadow hover:bg-red-600 transition"><i class="fa-solid fa-xmark text-[10px]"></i></button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-semibold text-gray-700 mb-1">トラブルの詳しい状況</label>
+                        <textarea id="trbDetail" rows="2" placeholder="詳細をご記入ください。（例：キッチンのシングルレバーの蛇口根元から水がじんわり漏れ出ている）" class="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-1 focus:ring-sky-500 outline-none transition"></textarea>
+                    </div>
+
+                    <button type="button" onclick="addTrbItem()" class="px-5 py-2 bg-sky-600 hover:bg-sky-700 text-white font-bold rounded-xl text-sm shadow flex items-center gap-1.5 transition">
+                        <i class="fa-solid fa-plus"></i> リストに追加する
+                    </button>
+                </div>
+            </div>
+
+            <!-- トラブル一覧 -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100">
+                <h3 class="text-md font-bold text-gray-800 border-b border-gray-100 pb-3 mb-4 flex items-center justify-between">
+                    <span><i class="fa-solid fa-list-check text-sky-500 mr-1"></i> 登録済みの相談リスト</span>
+                    <span id="trbCount" class="text-xs text-gray-500">合計 0 件</span>
+                </h3>
+                <div id="trbEmptyMsg" class="py-10 text-center text-gray-400 text-sm">
+                    <i class="fa-solid fa-folder-open text-3xl mb-2 text-gray-300 block"></i>
+                    現在、相談内容は登録されていません。
+                </div>
+                <div id="trbList" class="space-y-3 hidden"></div>
+            </div>
+
+            <div class="text-center pt-2">
+                <button onclick="generateTrbReport()" class="px-10 py-3.5 bg-gradient-to-r from-sky-600 to-teal-600 hover:from-sky-700 hover:to-teal-700 text-white font-bold rounded-2xl shadow-md transition flex items-center gap-2 mx-auto">
+                    <i class="fa-solid fa-paper-plane"></i> 相談メールを作成する
+                </button>
+            </div>
+        </div>
+
+        <!-- 【③ 退去時解約通知書フォーム】 -->
+        <div id="leaseCancelSec" class="fade-in space-y-6 hidden">
+            <div class="bg-amber-50 rounded-2xl p-5 border border-amber-100">
+                <h2 class="text-lg font-bold text-amber-900 flex items-center gap-2 mb-2">
+                    <i class="fa-solid fa-file-contract"></i> 【退去時】賃貸借契約の解約通知手続き
+                </h2>
+                <p class="text-xs text-amber-800 leading-relaxed">
+                    賃貸借契約を解約される場合は、退去予告期限、早期解約違約金等の条件をご確認ください。お電話のみの解約は受け付けておりませんので、こちらのフォーム（簡易電子署名付き）をご記入・送信いただくことで解約意思表明をお受けいたします。
+                </p>
+            </div>
+
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-gray-100 space-y-6">
+                <!-- 物件・ご署名者基本情報 -->
+                <div>
+                    <h3 class="text-md font-bold text-gray-800 border-b border-gray-100 pb-2.5 mb-4 flex items-center gap-1.5">
+                        <i class="fa-solid fa-house-circle-exclamation text-amber-500"></i> 解約物件・賃借人情報
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                        <div class="md:col-span-2">
+                            <label class="block text-xs font-semibold text-gray-700 mb-1">解約物件名 <span class="text-red-500 text-xs">必須</span></label>
+                            <input type="text" id="clProp" placeholder="例：フラワーハイツ" class="w-full px-3.5 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none transition">
+                            <p class="text-[10px] text-gray-400 mt-1 leading-tight">※戸建の場合はご住所を入力してください。</p>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-700 mb-1">号室 <span class="text-red-500 text-xs">必須</span></label>
+                            <input type="text" id="clRoom" placeholder="例：201" class="w-full px-3.5 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none transition">
+                            <p class="text-[10px] text-gray-400 mt-1 leading-tight">※戸建の場合は「000」と記載してください。</p>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-700 mb-1">賃借人（ご契約者）氏名 <span class="text-red-500 text-xs">必須</span></label>
+                            <input type="text" id="clName" placeholder="例：山田 太郎" class="w-full px-3.5 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none transition">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 明け渡し日・移転先情報 -->
+                <div class="border-t border-gray-100 pt-5">
+                    <h3 class="text-md font-bold text-gray-800 border-b border-gray-100 pb-2.5 mb-4 flex items-center gap-1.5">
+                        <i class="fa-solid fa-truck-ramp-box text-amber-500"></i> 明け渡し予定日・移転先情報
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-700 mb-1">明け渡し完了（退去）予定日 <span class="text-red-500 text-xs">必須</span></label>
+                            <input type="date" id="clDate" class="w-full px-3.5 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none transition">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-700 mb-1">退去立会い希望時間 <span class="text-red-500 text-xs">必須</span></label>
+                            <input type="time" id="clTime" class="w-full px-3.5 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none transition">
+                            <p class="text-[9px] text-amber-600 mt-1 leading-tight font-semibold">※立会い希望時間に変更がある場合、こちら(管理会社)から折り返しご連絡させていただきます。</p>
+                        </div>
+                        <div class="md:col-span-2">
+                            <label class="block text-xs font-semibold text-gray-700 mb-1">移転先（新居）住所 <span class="text-red-500 text-xs">必須</span></label>
+                            <input type="text" id="clNewAddr" placeholder="例：神戸市須磨区大黒町..." class="w-full px-3.5 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none transition">
+                        </div>
+                    </div>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-700 mb-1">電話番号・携帯番号 <span class="text-red-500 text-xs">必須</span></label>
+                            <input type="text" id="clTel" placeholder="例：090-0000-0000" class="w-full px-3.5 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none transition">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-700 mb-1">勤務先名</label>
+                            <input type="text" id="clWork" placeholder="例：〇〇株式会社" class="w-full px-3.5 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none transition">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-700 mb-1">勤務先電話番号</label>
+                            <input type="text" id="clWorkTel" placeholder="例：03-0000-0000" class="w-full px-3.5 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none transition">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ご契約条件の確認 -->
+                <div class="border-t border-gray-100 pt-5">
+                    <h3 class="text-md font-bold text-gray-800 border-b border-gray-100 pb-2.5 mb-4 flex items-center gap-1.5">
+                        <i class="fa-solid fa-coins text-amber-500"></i> ご契約条件の確認
+                    </h3>
+                    <div class="bg-gray-50 p-4 rounded-xl border border-gray-100 space-y-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                            <div>
+                                <span class="block text-xs font-semibold text-gray-700 mb-1">敷金の状況</span>
+                                <div class="flex gap-4">
+                                    <label class="inline-flex items-center gap-1.5 text-xs font-medium text-gray-700 cursor-pointer">
+                                        <input type="radio" name="clDepositType" value="敷金あり" checked onclick="toggleDepositInput(true)" class="text-amber-600 focus:ring-amber-500 cursor-pointer"> 敷金あり
+                                    </label>
+                                    <label class="inline-flex items-center gap-1.5 text-xs font-medium text-gray-700 cursor-pointer">
+                                        <input type="radio" name="clDepositType" value="有無不明" onclick="toggleDepositInput(false)" class="text-amber-600 focus:ring-amber-500 cursor-pointer"> 有無不明（またはなし）
+                                    </label>
+                                </div>
+                            </div>
+                            <div id="clDepositAmtBox">
+                                <label class="block text-xs font-semibold text-gray-700 mb-1">敷金金額（内訳がご不明な場合は月額合計へ）</label>
+                                <input type="text" id="clDepositAmt" placeholder="例：100,000円" class="w-full px-3.5 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none transition">
+                            </div>
+                        </div>
+
+                        <div class="border-t border-gray-200 pt-3">
+                            <span class="block text-xs font-bold text-gray-800 mb-2">毎月のお支払い額内訳 <span class="text-[10px] text-gray-500 font-normal">（不明な場合は、月額合計のみご入力ください）</span></span>
+                            <div class="grid grid-cols-2 md:grid-cols-6 gap-3">
+                                <div>
+                                    <label class="block text-[11px] text-gray-600 mb-0.5">賃料・管理費等</label>
+                                    <input type="text" id="clFeeRent" placeholder="例: 65,000" class="w-full px-2 py-1.5 text-xs border border-gray-300 rounded focus:ring-1 focus:ring-amber-500 outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] text-gray-600 mb-0.5">駐車場等</label>
+                                    <input type="text" id="clFeePark" placeholder="例: 10,000" class="w-full px-2 py-1.5 text-xs border border-gray-300 rounded focus:ring-1 focus:ring-amber-500 outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] text-gray-600 mb-0.5">家賃保証等</label>
+                                    <input type="text" id="clFeeGuar" placeholder="例: 1,200" class="w-full px-2 py-1.5 text-xs border border-gray-300 rounded focus:ring-1 focus:ring-amber-500 outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] text-gray-600 mb-0.5">火災保険</label>
+                                    <input type="text" id="clFeeIns" placeholder="例: 800" class="w-full px-2 py-1.5 text-xs border border-gray-300 rounded focus:ring-1 focus:ring-amber-500 outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] text-gray-600 mb-0.5">24Hサポート</label>
+                                    <input type="text" id="clFeeSupport" placeholder="例: 1,100" class="w-full px-2 py-1.5 text-xs border border-gray-300 rounded focus:ring-1 focus:ring-amber-500 outline-none">
+                                </div>
+                                <div>
+                                    <label class="block text-[11px] text-gray-600 mb-0.5">他（町会費等）</label>
+                                    <input type="text" id="clFeeOther" placeholder="例: 300" class="w-full px-2 py-1.5 text-xs border border-gray-300 rounded focus:ring-1 focus:ring-amber-500 outline-none">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 border-t border-gray-200 pt-3">
+                            <div>
+                                <label class="block text-xs font-semibold text-gray-700 mb-1">お支払い方法 <span class="text-red-500 text-xs">必須</span></label>
+                                <div class="flex gap-4 mt-1.5">
+                                    <label class="inline-flex items-center gap-1.5 text-xs font-medium text-gray-700 cursor-pointer">
+                                        <input type="radio" name="clPayType" value="お振込" checked class="text-amber-600 focus:ring-amber-500 cursor-pointer"> お振込
+                                    </label>
+                                    <label class="inline-flex items-center gap-1.5 text-xs font-medium text-gray-700 cursor-pointer">
+                                        <input type="radio" name="clPayType" value="引き落とし" class="text-amber-600 focus:ring-amber-500 cursor-pointer"> 口座引き落とし
+                                    </label>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="block text-xs font-semibold text-amber-900 mb-1">お支払い月額合計 <span class="text-red-500 text-xs">必須</span></label>
+                                <input type="text" id="clFeeTotal" placeholder="例：78,400円" class="w-full px-3.5 py-2 text-sm border border-amber-300 rounded-lg focus:ring-2 focus:ring-amber-500 focus:border-amber-500 outline-none transition bg-amber-50/20">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 返金先口座 -->
+                <div class="border-t border-gray-100 pt-5">
+                    <h3 class="text-md font-bold text-gray-800 border-b border-gray-100 pb-2.5 mb-4 flex items-center gap-1.5">
+                        <i class="fa-solid fa-building-columns text-amber-500"></i> 預り敷金等がある場合のご返金先口座
+                    </h3>
+                    <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
+                        <div class="md:col-span-2">
+                            <label class="block text-xs font-semibold text-gray-700 mb-1">金融機関名 / 支店名 <span class="text-red-500 text-xs">必須</span></label>
+                            <div class="flex gap-2">
+                                <input type="text" id="clBank" placeholder="〇〇銀行" class="w-1/2 px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 outline-none">
+                                <input type="text" id="clBankBranch" placeholder="〇〇支店" class="w-1/2 px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 outline-none">
+                            </div>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-700 mb-1">預金種別 <span class="text-red-500 text-xs">必須</span></label>
+                            <select id="clBankType" class="w-full px-3 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 outline-none">
+                                <option value="普通預金">普通預金</option>
+                                <option value="当座預金">当座預金</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-700 mb-1">口座番号 <span class="text-red-500 text-xs">必須</span></label>
+                            <input type="text" id="clBankAccNo" placeholder="1234567" class="w-full px-3.5 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 outline-none">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-semibold text-gray-700 mb-1">口座名義 (フリガナ) <span class="text-red-500 text-xs">必須</span></label>
+                            <input type="text" id="clBankAccName" placeholder="ヤマダ タロウ" class="w-full px-3.5 py-2 text-sm border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500 outline-none">
+                        </div>
+                    </div>
+                </div>
+
+                <!-- ★ご確認事項(重要) -->
+                <div class="border-t border-gray-100 pt-5">
+                    <h3 class="text-md font-bold text-amber-900 border-b border-gray-100 pb-2.5 mb-3 flex items-center gap-1.5">
+                        <i class="fa-solid fa-triangle-exclamation"></i> ご確認・重要事項
+                    </h3>
+                    <div class="bg-amber-50/50 rounded-xl p-4 border border-amber-100 grid grid-cols-1 md:grid-cols-2 gap-4 text-xs text-amber-900 leading-relaxed font-medium">
+                        <div class="space-y-2">
+                            <p>1. 退去月の賃料等は、基本的に月割計算（日割計算でない場合があること等、契約条項に拠る）となります。</p>
+                            <p>2. 退去予告期間は、契約条件により1ヶ月前から6ヶ月前までの期間が設けられています。</p>
+                            <p>3. 短期解約に伴う違約金が必要になる契約がございます。</p>
+                        </div>
+                        <div class="space-y-2">
+                            <p>4. 退去予定日までに、弊社または管理担当者による「退去立ち会い」が必要です。</p>
+                            <p>5. 立ち会い希望日は最善を尽くし調整しますが、繁忙期などご都合に沿えない場合がございます。余裕を持った日時調整をお願い致します。</p>
+                            <p>6. 別途契約されている駐車場・インターネット等の付帯サービスはお客様自身で各社へ解約手続きを行ってください。</p>
+                        </div>
+                    </div>
+                    
+                    <div class="mt-4 bg-gray-50 p-4 rounded-xl border border-gray-200">
+                        <label class="inline-flex items-start gap-2.5 cursor-pointer">
+                            <input type="checkbox" id="clAgree" class="mt-0.5 rounded border-gray-300 text-amber-600 focus:ring-amber-500 h-4.5 w-4.5 transition cursor-pointer">
+                            <span class="text-xs font-bold text-gray-700">上記重要事項および解約契約条件の記載内容をすべて確認し、解約を通知することに同意します。 <span class="text-red-500 text-xs">必須</span></span>
+                        </label>
+                    </div>
+                </div>
+
+                <!-- 簡易的な手書き電子署名 -->
+                <div class="border-t border-gray-100 pt-5">
+                    <h3 class="text-md font-bold text-gray-800 border-b border-gray-100 pb-2.5 mb-3 flex items-center gap-1.5">
+                        <i class="fa-solid fa-signature text-amber-500"></i> 本人証明 手書き電子署名
+                    </h3>
+                    <p class="text-xs text-gray-500 mb-3">賃借人様ご本人による届出であることを担保するため、下記パッドに手書きでの署名をご記入ください。（スマホの場合は指で、PCの場合はマウス等で書くことができます）</p>
+                    
+                    <div class="flex flex-col items-center sm:items-start gap-3">
+                        <div class="relative bg-gray-50 border border-gray-300 rounded-2xl overflow-hidden shadow-inner w-full max-w-[400px]">
+                            <!-- 署名キャンバス -->
+                            <canvas id="sigCanvas" class="block cursor-crosshair touch-none" width="400" height="180"></canvas>
+                            <div class="absolute bottom-2 right-2 text-[10px] text-gray-400 pointer-events-none select-none">
+                                ココに手書きしてください
+                            </div>
+                        </div>
+                        <button type="button" onclick="clearSignature()" class="px-3.5 py-1.5 border border-gray-200 text-gray-600 text-xs font-bold rounded-lg hover:bg-gray-50 transition flex items-center gap-1">
+                            <i class="fa-solid fa-eraser"></i> 署名をクリア
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div class="text-center pt-2">
+                <button onclick="generateLeaseReport()" class="px-10 py-3.5 bg-gradient-to-r from-amber-600 to-yellow-600 hover:from-amber-700 hover:to-yellow-700 text-white font-bold rounded-2xl shadow-md transition flex items-center gap-2 mx-auto">
+                    <i class="fa-solid fa-file-signature"></i> 解約通知メールを作成する
+                </button>
+            </div>
+        </div>
+
+    </main>
+
+    <!-- 
+      【PDF生成用の印刷テンプレート】
+       表示領域外に完全に隠して、PDF化する際にのみ解像度を高めてキャプチャします。
+    -->
+    <div style="overflow: hidden; height: 0; width: 0; position: absolute;" id="pdfTemplateWrapper">
+        <div style="width: 750px; background-color: white; padding: 40px; font-family: 'Noto Sans JP', sans-serif;" id="pdfPrintTemplate">
+            <!-- 動的タイトルと内容がJSで挿入されます -->
+        </div>
+    </div>
+
+    <!-- メール送信案内モーダル -->
+    <div id="mailModal" class="fixed inset-0 bg-black/60 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden">
+        <div class="bg-white rounded-2xl max-w-lg w-full p-6 shadow-2xl border border-gray-100 transform scale-95 opacity-0 transition-all duration-300" id="modalContent">
+            <div class="flex items-start justify-between border-b border-gray-100 pb-3 mb-4">
+                <h3 class="text-lg font-bold text-gray-800 flex items-center gap-2">
+                    <i class="fa-solid fa-file-pdf text-emerald-500" id="modalIcon"></i>
+                    <span id="modalTitle">報告資料（PDF）の保存完了！</span>
+                </h3>
+                <button onclick="closeModal()" class="text-gray-400 hover:text-gray-600 transition">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+            </div>
+
+            <div class="space-y-4">
+                <div class="bg-emerald-50 rounded-xl p-4 border border-emerald-200" id="modalBanner">
+                    <h4 class="text-sm font-bold text-emerald-800 flex items-center gap-1.5 mb-2">
+                        <i class="fa-solid fa-circle-down"></i>
+                        <span>① PDFのダウンロードを確認してください</span>
+                    </h4>
+                    <p class="text-xs text-emerald-700 leading-relaxed font-medium">
+                        ご記入いただいた内容、および写真や電子署名がまとまった高精度なPDF文書が、お使いの端末に今、**自動的に保存されました。**
+                    </p>
+                </div>
+
+                <div class="bg-amber-50 rounded-xl p-4 border border-amber-200">
+                    <h4 class="text-sm font-bold text-amber-800 flex items-center gap-1.5 mb-2">
+                        <i class="fa-solid fa-triangle-exclamation"></i>
+                        <span>② 【重要】メールへの添付をお願いします</span>
+                    </h4>
+                    <ul class="text-xs text-amber-700 list-disc list-inside space-y-1.5 font-medium">
+                        <li>下のボタンから**「メールアプリを起動」**します。</li>
+                        <li><strong>件名は絶対に変更せず</strong>にそのままにしてください。</li>
+                        <li>自動保存されたPDFファイルをメールに添付して送信してください。</li>
+                    </ul>
+                </div>
+
+                <!-- 件名プレビュー -->
+                <div>
+                    <span class="block text-xs font-bold text-gray-500 mb-1">生成されたメール件名</span>
+                    <div class="bg-gray-100 p-2.5 rounded-lg border border-gray-200 text-xs font-bold select-all text-gray-700" id="mailSubjectPreview">
+                        <!-- JSで挿入 -->
+                    </div>
+                </div>
+
+                <!-- 本文プレビュー -->
+                <div>
+                    <div class="flex justify-between items-center mb-1">
+                        <span class="text-xs font-bold text-gray-500">報告内容テキスト</span>
+                        <button onclick="copyMailBody()" class="text-xs text-emerald-600 hover:text-emerald-700 font-bold flex items-center gap-1">
+                            <i class="fa-regular fa-copy"></i>
+                            <span id="copyBtnText">コピーする</span>
+                        </button>
+                    </div>
+                    <textarea id="mailBodyPreview" rows="4" class="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-lg text-xs outline-none focus:ring-1 focus:ring-emerald-500 text-gray-600" readonly></textarea>
+                </div>
+            </div>
+
+            <!-- メールアプリ起動リンク -->
+            <div class="mt-6 flex flex-col sm:flex-row gap-3">
+                <button onclick="closeModal()" class="w-full sm:w-1/3 px-4 py-2.5 border border-gray-200 text-gray-600 font-bold rounded-xl hover:bg-gray-50 transition text-sm">
+                    閉じる
+                </button>
+                <a id="launchMailBtn" href="#" onclick="onMailSent()" class="w-full sm:w-2/3 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-md hover:shadow-lg transition text-sm text-center flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-envelope"></i>
+                    <span>メールアプリを起動</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- トースト -->
+    <div id="toast" class="fixed bottom-6 left-1/2 -translate-x-1/2 bg-gray-900 text-white px-5 py-3 rounded-xl shadow-xl flex items-center gap-2 text-sm font-medium opacity-0 pointer-events-none transition-all duration-300 z-50">
+        <i class="fa-solid fa-check text-emerald-400" id="toastIcon"></i>
+        <span id="toastMessage">メッセージ</span>
+    </div>
+
+    <script>
+        // メール宛先（裏で指定、表示はなし）
+        const destEmailAddress = "s-gotoh@keishome.co.jp";
+
+        // 各リスト保持
+        let insItems = [];
+        let curInsLoc = '';
+        let curInsPhoto = '';
+
+        let trbItems = [];
+        let curTrbLoc = '';
+        let curTrbPhoto = '';
+
+        // タブ切り替え（SPA制御）
+        function switchTab(tabId) {
+            document.getElementById('portalSec').classList.add('hidden');
+            document.getElementById('insCheckSec').classList.add('hidden');
+            document.getElementById('inTroubleSec').classList.add('hidden');
+            document.getElementById('leaseCancelSec').classList.add('hidden');
+
+            if (tabId === 'portal') {
+                document.getElementById('portalSec').classList.remove('hidden');
+            } else if (tabId === 'insCheck') {
+                document.getElementById('insCheckSec').classList.remove('hidden');
+            } else if (tabId === 'inTrouble') {
+                document.getElementById('inTroubleSec').classList.remove('hidden');
+            } else if (tabId === 'leaseCancel') {
+                document.getElementById('leaseCancelSec').classList.remove('hidden');
+                // 解約ページの場合、Canvasのイベント設定を初期化
+                setTimeout(initSignaturePad, 50);
+            }
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // トースト通知
+        function showToast(message, iconClass = 'fa-check', iconColorClass = 'text-emerald-400') {
+            const toast = document.getElementById('toast');
+            const msgSpan = document.getElementById('toastMessage');
+            const icon = document.getElementById('toastIcon');
+
+            msgSpan.textContent = message;
+            icon.className = `fa-solid ${iconClass} ${iconColorClass}`;
+
+            toast.classList.remove('opacity-0', 'pointer-events-none');
+            toast.classList.add('opacity-100');
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'pointer-events-none');
+                toast.classList.remove('opacity-100');
+            }, 2500);
+        }
+
+        // 写真選択・プレビュー
+        function previewSelectedImage(input, previewId, boxId) {
+            const file = input.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const result = e.target.result;
+                    if (previewId === 'insPreview') {
+                        curInsPhoto = result;
+                    } else if (previewId === 'trbPreview') {
+                        curTrbPhoto = result;
+                    }
+                    document.getElementById(previewId).src = result;
+                    document.getElementById(boxId).classList.remove('hidden');
+                    showToast('お写真を読み込みました', 'fa-image', 'text-blue-400');
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // 写真クリア
+        function clearSelectedImage(inputId, previewId, boxId) {
+            document.getElementById(inputId).value = '';
+            document.getElementById(previewId).src = '';
+            document.getElementById(boxId).classList.add('hidden');
+            if (previewId === 'insPreview') curInsPhoto = '';
+            if (previewId === 'trbPreview') curTrbPhoto = '';
+            showToast('お写真を削除しました', 'fa-trash', 'text-red-400');
+        }
+
+        // ① 場所ボタン選択
+        function selectInsLocation(loc) {
+            curInsLoc = loc;
+            const buttons = document.querySelectorAll('.ins-loc-btn');
+            buttons.forEach(btn => {
+                if (btn.textContent === loc) {
+                    btn.className = "ins-loc-btn py-1.5 text-xs bg-emerald-500 border border-emerald-500 rounded-lg text-white font-medium text-center";
+                } else {
+                    btn.className = "ins-loc-btn py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-lg hover:bg-emerald-50 hover:border-emerald-300 text-gray-800 transition text-center font-medium";
+                }
+            });
+            const customInput = document.getElementById('insCustomLoc');
+            if (loc === 'その他') {
+                customInput.classList.remove('hidden');
+                customInput.focus();
+            } else {
+                customInput.classList.add('hidden');
+                customInput.value = '';
+            }
+        }
+
+        // ① リスト追加
+        function addInsItem() {
+            let locName = curInsLoc;
+            if (curInsLoc === 'その他') {
+                const customVal = document.getElementById('insCustomLoc').value.trim();
+                if (customVal) locName = `その他（${customVal}）`;
+            }
+
+            if (!locName) {
+                showToast('不具合の発生場所を選択してください。', 'fa-circle-exclamation', 'text-amber-500');
+                return;
+            }
+
+            const detail = document.getElementById('insDetail').value.trim();
+            if (!detail) {
+                showToast('指摘内容の詳細をご記入ください。', 'fa-circle-exclamation', 'text-amber-500');
+                return;
+            }
+
+            const item = {
+                id: Date.now(),
+                location: locName,
+                detail: detail,
+                photo: curInsPhoto
+            };
+
+            insItems.push(item);
+            renderInsList();
+
+            // フォームクリア
+            document.getElementById('insDetail').value = '';
+            clearSelectedImage('insPhoto', 'insPreview', 'insPreviewBox');
+            curInsLoc = '';
+            const buttons = document.querySelectorAll('.ins-loc-btn');
+            buttons.forEach(btn => {
+                btn.className = "ins-loc-btn py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-lg hover:bg-emerald-50 hover:border-emerald-300 text-gray-800 transition text-center font-medium";
+            });
+            document.getElementById('insCustomLoc').classList.add('hidden');
+            document.getElementById('insCustomLoc').value = '';
+
+            showToast('リストに登録しました！', 'fa-circle-check', 'text-emerald-400');
+        }
+
+        function removeInsItem(id) {
+            insItems = insItems.filter(item => item.id !== id);
+            renderInsList();
+            showToast('削除しました。', 'fa-trash-can', 'text-amber-400');
+        }
+
+        function renderInsList() {
+            const listDiv = document.getElementById('insList');
+            const emptyMsg = document.getElementById('insEmptyMsg');
+            document.getElementById('insCount').textContent = `合計 ${insItems.length} 件`;
+
+            if (insItems.length === 0) {
+                listDiv.classList.add('hidden');
+                emptyMsg.classList.remove('hidden');
+                return;
+            }
+
+            listDiv.classList.remove('hidden');
+            emptyMsg.classList.add('hidden');
+            listDiv.innerHTML = '';
+
+            insItems.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = "flex gap-3 p-3 bg-gray-50 rounded-xl border border-gray-200 items-start relative fade-in";
+                let imgHtml = item.photo ? `<img src="${item.photo}" class="w-12 h-12 object-cover rounded-lg border border-gray-200 shrink-0">` : `<div class="w-12 h-12 bg-gray-200 rounded-lg flex items-center justify-center text-gray-400 shrink-0 text-[10px]">写真なし</div>`;
+                card.innerHTML = `
+                    <span class="bg-emerald-600 text-white font-bold w-5 h-5 rounded-full flex items-center justify-center text-[10px] shrink-0 mt-0.5">${index + 1}</span>
+                    ${imgHtml}
+                    <div class="flex-1 min-w-0 pr-6">
+                        <span class="inline-block text-[10px] font-bold text-emerald-800 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200 mb-1">${item.location}</span>
+                        <p class="text-xs text-gray-700 font-medium whitespace-pre-wrap">${item.detail}</p>
+                    </div>
+                    <button type="button" onclick="removeInsItem(${item.id})" class="text-gray-400 hover:text-red-500 p-1.5 transition absolute top-1 right-1">
+                        <i class="fa-solid fa-trash-can text-xs"></i>
+                    </button>
+                `;
+                listDiv.appendChild(card);
+            });
+        }
+
+        // ① 報告メールの作成
+        function generateInsReport() {
+            const propName = document.getElementById('propName').value.trim();
+            const roomNo = document.getElementById('roomNo').value.trim();
+            const contractor = document.getElementById('contractor').value.trim();
+            const moveInDateVal = document.getElementById('moveInDate').value;
+
+            if (!propName || !roomNo || !contractor || !moveInDateVal) {
+                showToast('物件名、号室、ご契約者名、入居日は必須入力です。', 'fa-triangle-exclamation', 'text-red-400');
+                return;
+            }
+
+            if (!document.getElementById('identityConfirm').checked) {
+                showToast('契約者ご本人確認にチェックを入れてください。', 'fa-triangle-exclamation', 'text-amber-500');
+                return;
+            }
+
+            if (insItems.length === 0) {
+                showToast('登録された不具合が1件もありません。', 'fa-triangle-exclamation', 'text-amber-500');
+                return;
+            }
+
+            let formatInDate = '';
+            const dParts = moveInDateVal.split('-');
+            if (dParts.length === 3) formatInDate = `${dParts[0]}年${parseInt(dParts[1], 10)}月${parseInt(dParts[2], 10)}日`;
+
+            showToast('報告書PDFを構成中...', 'fa-file-pdf', 'text-blue-400');
+
+            // PDFテンプレートの生成
+            let listHtml = '';
+            const imgPromises = [];
+
+            insItems.forEach((item, index) => {
+                const imgTag = item.photo ? `<img id="insPdfImg_${index}" src="${item.photo}" style="max-width:100%; max-height:430px; object-fit:contain; border-radius:6px; display:inline-block; border:1px solid #d1d5db;">` : `<span style="font-size:12px; color:#9ca3af; font-weight:bold; display:block; padding:15px 0;">お写真なし</span>`;
+                
+                listHtml += `
+                    <div style="border: 1px solid #d1d5db; border-radius: 8px; background-color: #f9fafb; padding: 18px; page-break-inside: avoid; margin-bottom: 20px;">
+                        <div style="display:flex; align-items:center; gap:10px; border-bottom:1px solid #e5e7eb; padding-bottom:8px; margin-bottom:12px;">
+                            <span style="background-color:#059669; color:white; width:24px; height:24px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:bold;">${index+1}</span>
+                            <span style="background-color:#ecfdf5; color:#047857; font-size:11px; font-weight:bold; padding:3px 8px; border-radius:4px; border:1px solid #a7f3d0;">発見場所: ${item.location}</span>
+                        </div>
+                        <p style="font-size:13px; color:#374151; font-weight:500; line-height:1.5; margin:0 0 12px 0; white-space:pre-wrap;">${item.detail}</p>
+                        <div style="width:100%; text-align:center; background-color:#f3f4f6; border-radius:6px; overflow:hidden;">
+                            ${imgTag}
+                        </div>
+                    </div>
+                `;
+
+                if (item.photo) {
+                    imgPromises.push(new Promise((res) => {
+                        const img = new Image();
+                        img.onload = () => res();
+                        img.onerror = () => res();
+                        img.src = item.photo;
+                    }));
+                }
+            });
+
+            const template = document.getElementById('pdfPrintTemplate');
+            const now = new Date();
+            const dateStr = `${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate()}日 ${now.getHours()}時${now.getMinutes()}分`;
+
+            template.innerHTML = `
+                <div style="border-bottom: 3px solid #059669; padding-bottom: 12px; margin-bottom: 25px;">
+                    <p style="font-size: 13px; color: #059669; font-weight: bold; margin: 0;">株式会社ケイズホーム 御中 管理窓口 提出資料</p>
+                    <h1 style="font-size: 24px; font-weight: bold; color: #1f2937; margin: 5px 0 0 0;">入居時室内傷等確認書 (公式報告書)</h1>
+                </div>
+                <table style="width: 100%; border-collapse: collapse; margin-bottom: 25px;">
+                    <tr>
+                        <th style="width: 20%; background-color: #f3f4f6; border: 1px solid #d1d5db; padding: 8px; font-size: 12px; text-align: left;">物件名 / ご住所</th>
+                        <td style="width: 30%; border: 1px solid #d1d5db; padding: 8px; font-size: 12px; font-weight: bold;">${propName}</td>
+                        <th style="width: 15%; background-color: #f3f4f6; border: 1px solid #d1d5db; padding: 8px; font-size: 12px; text-align: left;">号室</th>
+                        <td style="width: 35%; border: 1px solid #d1d5db; padding: 8px; font-size: 12px; font-weight: bold;">${roomNo}号室</td>
+                    </tr>
+                    <tr>
+                        <th style="background-color: #f3f4f6; border: 1px solid #d1d5db; padding: 8px; font-size: 12px; text-align: left;">ご契約者氏名</th>
+                        <td style="border: 1px solid #d1d5db; padding: 8px; font-size: 12px; font-weight: bold;">${contractor} 様</td>
+                        <th style="background-color: #f3f4f6; border: 1px solid #d1d5db; padding: 8px; font-size: 12px; text-align: left;">入居日</th>
+                        <td style="border: 1px solid #d1d5db; padding: 8px; font-size: 12px; font-weight: bold;">${formatInDate}</td>
+                    </tr>
+                    <tr>
+                        <th style="background-color: #f3f4f6; border: 1px solid #d1d5db; padding: 8px; font-size: 12px; text-align: left;">本人確認状況</th>
+                        <td style="border: 1px solid #d1d5db; padding: 8px; font-size: 11px; font-weight: bold; color: #047857;">確認済み (契約者ご本人様)</td>
+                        <th style="background-color: #f3f4f6; border: 1px solid #d1d5db; padding: 8px; font-size: 12px; text-align: left;">作成日時</th>
+                        <td style="border: 1px solid #d1d5db; padding: 8px; font-size: 11px; color: #4b5563;">${dateStr}</td>
+                    </tr>
+                </table>
+                <h3 style="font-size: 15px; font-weight: bold; color: #059669; margin-bottom: 15px; border-left: 4px solid #059669; padding-left: 8px;">登録された指摘一覧</h3>
+                <div style="display: flex; flex-direction: column;">
+                    ${listHtml}
+                </div>
+                <div style="margin-top: 30px; padding-top: 15px; border-top: 1px solid #e5e7eb; text-align: center; font-size: 10px; color: #9ca3af;">
+                    本資料はケイズホーム入居者様サポートアプリにて本人署名・確認のもと、作成された公的な登録書類です。
+                </div>
+            `;
+
+            Promise.all(imgPromises).then(() => {
+                const fname = `【ケイズホーム宛】入居時室内傷等確認書_${propName}_${roomNo}号室_${contractor}.pdf`;
+                const opt = {
+                    margin: 10,
+                    filename: fname,
+                    image: { type: 'jpeg', quality: 0.98 },
+                    html2canvas: { scale: 2.5, useCORS: true, logging: false },
+                    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+                };
+
+                html2pdf().from(template).set(opt).save().then(() => {
+                    showToast('PDFをダウンロード保存しました！', 'fa-circle-check', 'text-emerald-400');
+                    
+                    const mSubject = `【入居時室内傷等確認】${propName}_${roomNo}号室_${contractor}`;
+                    let mBody = `株式会社ケイズホーム 御中\n管理担当者 様\n\nお世話になっております。\n${formatInDate}に入居いたしました室内の傷・不具合箇所について確認しました。\n添付のPDF報告書に写真をまとめましたので、ご確認のほどよろしくお願いいたします。\n\n※ご本人確認チェック：実施済み (契約者ご本人様)\n\n■ 入居物件情報\n・物件名：${propName}\n・号室：${roomNo}号室\n・ご契約者：${contractor}様\n・入居日：${formatInDate}\n\n■ 不具合報告サマリー (計 ${insItems.length} 件)\n`;
+                    insItems.forEach((it, idx) => {
+                        mBody += ` ${idx + 1}. [場所]: ${it.location}  / [内容]: ${it.detail}\n`;
+                    });
+                    mBody += `\n--------------------------------------------------\n※撮影したすべての写真が入った高解像度PDF報告書を添付のうえ、送信いたします。\nご確認よろしくお願い申し上げます。\n`;
+
+                    openMailModal(mSubject, mBody, 'emerald');
+                });
+            });
+        }
+
+        // ② 場所ボタン選択
+        function selectTrbLocation(loc) {
+            curTrbLoc = loc;
+            const buttons = document.querySelectorAll('.trb-loc-btn');
+            buttons.forEach(btn => {
+                if (btn.textContent === loc) {
+                    btn.className = "trb-loc-btn py-1.5 text-xs bg-sky-500 border border-sky-500 rounded-lg text-white font-medium text-center";
+                } else {
+                    btn.className = "trb-loc-btn py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-lg hover:bg-sky-50 hover:border-sky-300 text-gray-800 transition text-center font-medium";
+                }
+            });
+            const customInput = document.getElementById('trbCustomLoc');
+            if (loc === 'その他') {
+                customInput.classList.remove('hidden');
+                customInput.focus();
+            } else {
+                customInput.classList.add('hidden');
+                customInput.value = '';
+            }
+        }
+
+        // ② リスト追加
+        function addTrbItem() {
+            let locName = curTrbLoc;
+            if (curTrbLoc === 'その他') {
+                const customVal = document.getElementById('trbCustomLoc').value.trim();
+                if (customVal) locName = `その他（${customVal}）`;
+            }
+
+            if (!locName) {
+                showToast('お困りごとの場所を選択してください。', 'fa-circle-exclamation', 'text-amber-500');
+                return;
+            }
+
+            const detail = document.getElementById('trbDetail').value.trim();
+            if (!detail) {
+                showToast('詳しいお困りごと・状況をご記入ください。', 'fa-circle-exclamation', 'text-amber-500');
+                return;
+            }
+
+            const item = {
+                id: Date.now(),
+                location: locName,
+                detail: detail,
+                photo: curTrbPhoto
+            };
+
+            trbItems.push(item);
+            renderTrbList();
+
+            // フォームクリア
+            document.getElementById('trbDetail').value = '';
+            clearSelectedImage('trbPhoto', 'trbPreview', 'trbPreviewBox');
+            curTrbLoc = '';
+            const buttons = document.querySelectorAll('.trb-loc-btn');
+            buttons.forEach(btn => {
+                btn.className = "trb-loc-btn py-1.5 text-xs bg-gray-50 border border-gray-200 rounded-lg hover:bg-sky-50 hover:border-sky-300 text-gray-800 transition text-center font-medium";
+            });
+            document.getElementById('trbCustomLoc').classList.add('hidden');
+            document.getElementById('trbCustomLoc').value = '';
+
+            showToast('相談リストに追加しました！', 'fa-circle-check', 'text-sky-400');
+        }
+
+        function removeTrbItem(id) {
+            trbItems = trbItems.filter(item => item.id !== id);
+            renderTrbList();
+            showToast('削除しました。', 'fa-trash-can', 'text-amber-400');
+        }
+
+        function renderTrbList() {
+            const listDiv = document.getElementById('trbList');
+            const emptyMsg = document.getElementById('trbEmptyMsg');
+            document.getElementById('trbCount').textContent = `合計 ${trbItems.length} 件`;
+
+            if (trbItems.length === 0) {
+                listDiv.classList.add('hidden');
+                emptyMsg.classList.remove('hidden');
+                return;
+            }
+
+            listDiv.classList.remove('hidden');
+            emptyMsg.classList.add('hidden');
+            listDiv.innerHTML = '';
+
+            trbItems.forEach((item, index) => {
+                const card = document.createElement('div');
+                card.className = "flex gap-3 p-3 bg-gray-50 rounded-xl border border-gray-200 items-start relative fade-in";
+                let imgHtml = item.photo ? `<img src="${item.photo}" class="w-12 h-12 object-cover rounded-lg border border-gray-200 shrink-0">` : `<div class="w-12 h-12 bg-gray-200 rounded-lg flex items-center justify-center text-gray-400 shrink-0 text-[10px]">写真なし</div>`;
+                card.innerHTML = `
+                    <span class="bg-sky-600 text-white font-bold w-5 h-5 rounded-full flex items-center justify-center text-[10px] shrink-0 mt-0.5">${index + 1}</span>
+                    ${imgHtml}
+                    <div class="flex-1 min-w-0 pr-6">
+                        <span class="inline-block text-[10px] font-bold text-sky-800 bg-sky-50 px-1.5 py-0.5 rounded border border-sky-200 mb-1">${item.location}</span>
+                        <p class="text-xs text-gray-700 font-medium whitespace-pre-wrap">${item.detail}</p>
+                    </div>
+                    <button type="button" onclick="removeTrbItem(${item.id})" class="text-gray-400 hover:text-red-500 p-1.5 transition absolute top-1 right-1">
+                        <i class="fa-solid fa-trash-can text-xs"></i>
+                    </button>
+                `;
+                listDiv.appendChild(card);
+            });
+        }
+
+        // ② 報告メール作成
+        function generateTrbReport() {
+            const propName = document.getElementById('trbProp').value.trim();
+            const roomNo = document.getElementById('trbRoom').value.trim();
+            const contractor = document.getElementById('trbName').value.trim();
+
+            if (!propName || !roomNo || !contractor) {
+                showToast('物件名、号室、氏名は必須入力です。', 'fa-triangle-exclamation', 'text-red-400');
+                return;
+            }
+
+            if (!document.getElementById('trbIdentity').checked) {
+                showToast('本人確認チェックを入れてください。', 'fa-triangle-exclamation', 'text-amber-500');
+                return;
+            }
+
+            if (trbItems.length === 0) {
+                showToast('登録された相談内容がありません。', 'fa-triangle-exclamation', 'text-amber-500');
+                return;
+            }
+
+            showToast('お困りごと資料PDFを構成中...', 'fa-file-pdf', 'text-blue-400');
+
+            // PDF生成
+            let listHtml = '';
+            const imgPromises = [];
+
+            trbItems.forEach((item, index) => {
+                const imgTag = item.photo ? `<img src="${item.photo}" style="max-width:100%; max-height:430px; object-fit:contain; border-radius:6px; display:inline-block; border:1px solid #d1d5db;">` : `<span style="font-size:12px; color:#9ca3af; font-weight:bold; display:block; padding:15px 0;">お写真なし</span>`;
+                
+                listHtml += `
+                    <div style="border: 1px solid #d1d5db; border-radius: 8px; background-color: #f9fafb; padding: 18px; page-break-inside: avoid; margin-bottom: 20px;">
+                        <div style="display:flex; align-items:center; gap:10px; border-bottom:1px solid #e5e7eb; padding-bottom:8px; margin-bottom:12px;">
+                            <span style="background-color:#0284c7; color:white; width:24px; height:24px; border-radius:50%; display:flex; align-items:center; justify-content:center; font-size:12px; font-weight:bold;">${index+1}</span>
+                            <span style="background-color:#f0f9ff; color:#0369a1; font-size:11px; font-weight:bold; padding:3px 8px; border-radius:4px; border:1px solid #bae6fd;">対象箇所: ${item.location}</span>
+                        </div>
+                        <p style="font-size:13px; color:#374151; font-weight:500; line-height:1.5; margin:0 0 12px 0; white-space:pre-wrap;">${item.detail}</p>
+                        <div style="width:100%; text-align:center; background-color:#f3f4f6; border-radius:6px; overflow:hidden;">
+                            ${imgTag}
+                        </div>
+                    </div>
+                `;
+
+                if (item.photo) {
+                    imgPromises.push(new Promise((res) => {
+                        const img = new Image();
+                        img.onload = () => res();
+                        img.onerror = () => res();
+                        img.src = item.photo;
+                    }));
+                }
+            });
+
+            const template = document.getElementById('pdfPrintTemplate');
+            const now = new Date();
+            const dateStr = `${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate()}日 ${now.getHours()}時${now.getMinutes()}分`;
+
+            template.innerHTML = `
+                <div style="border-bottom: 3px solid #0284c7; padding-bottom: 12px; margin-bottom: 25px;">
+                    <p style="font-size: 13px; color: #0284c7; font-weight: bold; margin: 0;">株式会社ケイズホーム 御中 管理窓口 提出資料</p>
+                    <h1 style="font-size: 24px; font-weight: bold; color: #1f2937; margin: 5px 0 0 0;">入居中不具合・お困りごと相談シート (報告書)</h1>
+                </div>
+                <table style="width: 100%; border-collapse: collapse; margin-bottom: 25px;">
+                    <tr>
+                        <th style="width: 20%; background-color: #f3f4f6; border: 1px solid #d1d5db; padding: 8px; font-size: 12px; text-align: left;">物件名 / ご住所</th>
+                        <td style="width: 30%; border: 1px solid #d1d5db; padding: 8px; font-size: 12px; font-weight: bold;">${propName}</td>
+                        <th style="width: 15%; background-color: #f3f4f6; border: 1px solid #d1d5db; padding: 8px; font-size: 12px; text-align: left;">号室</th>
+                        <td style="width: 35%; border: 1px solid #d1d5db; padding: 8px; font-size: 12px; font-weight: bold;">${roomNo}号室</td>
+                    </tr>
+                    <tr>
+                        <th style="background-color: #f3f4f6; border: 1px solid #d1d5db; padding: 8px; font-size: 12px; text-align: left;">ご契約者・入居者氏名</th>
+                        <td style="border: 1px solid #d1d5db; padding: 8px; font-size: 12px; font-weight: bold;" colspan="3">${contractor} 様</td>
+                    </tr>
+                    <tr>
+                        <th style="background-color: #f3f4f6; border: 1px solid #d1d5db; padding: 8px; font-size: 12px; text-align: left;">本人確認状況</th>
+                        <td style="border: 1px solid #d1d5db; padding: 8px; font-size: 11px; font-weight: bold; color: #0369a1;">確認済み (契約者、または登録入居者様)</td>
+                        <th style="background-color: #f3f4f6; border: 1px solid #d1d5db; padding: 8px; font-size: 12px; text-align: left;">作成日時</th>
+                        <td style="border: 1px solid #d1d5db; padding: 8px; font-size: 11px; color: #4b5563;">${dateStr}</td>
+                    </tr>
+                </table>
+                <h3 style="font-size: 15px; font-weight: bold; color: #0284c7; margin-bottom: 15px; border-left: 4px solid #0284c7; padding-left: 8px;">登録されたお困りごと・ご相談一覧</h3>
+                <div style="display: flex; flex-direction: column;">
+                    ${listHtml}
+                </div>
+                <div style="margin-top: 30px; padding-top: 15px; border-top: 1px solid #e5e7eb; text-align: center; font-size: 10px; color: #9ca3af;">
+                    本資料はケイズホーム入居者様サポートアプリにて本人確認のうえ、送信されたご相談資料です。
+                </div>
+            `;
+
+            Promise.all(imgPromises).then(() => {
+                const fname = `【ケイズホーム宛】お困りごと相談シート_${propName}_${roomNo}号室_${contractor}.pdf`;
+                const opt = {
+                    margin: 10,
+                    filename: fname,
+                    image: { type: 'jpeg', quality: 0.98 },
+                    html2canvas: { scale: 2.5, useCORS: true, logging: false },
+                    jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+                };
+
+                html2pdf().from(template).set(opt).save().then(() => {
+                    showToast('お困りごと資料PDFを保存しました！', 'fa-circle-check', 'text-sky-400');
+                    
+                    const mSubject = `【入居中お困りごと相談】${propName}_${roomNo}号室_${contractor}`;
+                    let mBody = `株式会社ケイズホーム 御中\n管理担当者 様\n\nお世話になっております。\n現在居住中のお部屋につきまして、以下の通り不具合・お困りごとをご相談したく連絡いたしました。\n写真を添付したPDF報告書を作成しましたので、ご確認いただけますと幸いです。\n\n■ ご入居物件情報\n・物件名：${propName}\n・号室：${roomNo}号室\n・ご相談者：${contractor}様\n\n■ お困りごと内容サマリー (計 ${trbItems.length} 件)\n`;
+                    trbItems.forEach((it, idx) => {
+                        mBody += ` ${idx + 1}. [場所]: ${it.location}  / [内容]: ${it.detail}\n`;
+                    });
+                    mBody += `\n--------------------------------------------------\n※状況写真が入った高解像度PDF相談書を添付のうえ、送信いたします。\nご確認および今後のご対応よろしくお願い申し上げます。\n`;
+
+                    openMailModal(mSubject, mBody, 'sky');
+                });
+            });
+        }
+
+        // ③ 電子署名パッド（Canvas）の制御
+        let canvas, ctx, isDrawing = false;
+
+        function initSignaturePad() {
+            canvas = document.getElementById('sigCanvas');
+            if (!canvas) return;
+            ctx = canvas.getContext('2d');
+            ctx.strokeStyle = '#1e293b'; // ダークスレート
+            ctx.lineWidth = 3;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+
+            // マウスイベント
+            canvas.addEventListener('mousedown', (e) => {
+                isDrawing = true;
+                const pos = getCanvasPos(e);
+                ctx.beginPath();
+                ctx.moveTo(pos.x, pos.y);
+            });
+            canvas.addEventListener('mousemove', (e) => {
+                if (!isDrawing) return;
+                const pos = getCanvasPos(e);
+                ctx.lineTo(pos.x, pos.y);
+                ctx.stroke();
+            });
+            canvas.addEventListener('mouseup', () => isDrawing = false);
+            canvas.addEventListener('mouseleave', () => isDrawing = false);
+
+            // タッチイベント (モバイル対応)
+            canvas.addEventListener('touchstart', (e) => {
+                isDrawing = true;
+                const pos = getCanvasPos(e.touches[0]);
+                ctx.beginPath();
+                ctx.moveTo(pos.x, pos.y);
+                e.preventDefault();
+            });
+            canvas.addEventListener('touchmove', (e) => {
+                if (!isDrawing) return;
+                const pos = getCanvasPos(e.touches[0]);
+                ctx.lineTo(pos.x, pos.y);
+                ctx.stroke();
+                e.preventDefault();
+            });
+            canvas.addEventListener('touchend', () => isDrawing = false);
+        }
+
+        function getCanvasPos(e) {
+            const rect = canvas.getBoundingClientRect();
+            return {
+                x: e.clientX - rect.left,
+                y: e.clientY - rect.top
+            };
+        }
+
+        function clearSignature() {
+            if (!ctx) return;
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            showToast('署名をリセットしました。', 'fa-eraser', 'text-amber-500');
+        }
+
+        function isCanvasBlank() {
+            if (!canvas) return true;
+            const blank = document.createElement('canvas');
+            blank.width = canvas.width;
+            blank.height = canvas.height;
+            return canvas.toDataURL() === blank.toDataURL();
+        }
+
+        function toggleDepositInput(show) {
+            const box = document.getElementById('clDepositAmtBox');
+            if (show) {
+                box.classList.remove('hidden');
+            } else {
+                box.classList.add('hidden');
+                document.getElementById('clDepositAmt').value = '';
+            }
+        }
+
+        // ③ 解約通知届（退去予告）の報告PDF・メール作成
+        function generateLeaseReport() {
+            const clProp = document.getElementById('clProp').value.trim();
+            const clRoom = document.getElementById('clRoom').value.trim();
+            const clName = document.getElementById('clName').value.trim();
+            const clDate = document.getElementById('clDate').value;
+            const clTime = document.getElementById('clTime').value;
+            const clNewAddr = document.getElementById('clNewAddr').value.trim();
+            const clTel = document.getElementById('clTel').value.trim();
+            
+            const clWork = document.getElementById('clWork').value.trim() || '---';
+            const clWorkTel = document.getElementById('clWorkTel').value.trim() || '---';
+
+            const depositType = document.querySelector('input[name="clDepositType"]:checked').value;
+            const depositAmt = document.getElementById('clDepositAmt').value.trim() || '---';
+
+            // お支払い
+            const payType = document.querySelector('input[name="clPayType"]:checked').value;
+            const feeTotal = document.getElementById('clFeeTotal').value.trim();
+
+            const feeRent = document.getElementById('clFeeRent').value.trim() || '---';
+            const feePark = document.getElementById('clFeePark').value.trim() || '---';
+            const feeGuar = document.getElementById('clFeeGuar').value.trim() || '---';
+            const feeIns = document.getElementById('clFeeIns').value.trim() || '---';
+            const feeSupport = document.getElementById('clFeeSupport').value.trim() || '---';
+            const feeOther = document.getElementById('clFeeOther').value.trim() || '---';
+
+            // 返金口座
+            const clBank = document.getElementById('clBank').value.trim();
+            const clBankBranch = document.getElementById('clBankBranch').value.trim();
+            const clBankType = document.getElementById('clBankType').value;
+            const clBankAccNo = document.getElementById('clBankAccNo').value.trim();
+            const clBankAccName = document.getElementById('clBankAccName').value.trim();
+
+            if (!clProp || !clRoom || !clName || !clDate || !clTime || !clNewAddr || !clTel || !feeTotal || !clBank || !clBankBranch || !clBankAccNo || !clBankAccName) {
+                showToast('恐れ入ります、必須入力項目が不足しています。', 'fa-triangle-exclamation', 'text-red-400');
+                return;
+            }
+
+            if (!document.getElementById('clAgree').checked) {
+                showToast('重要確認事項を確認の上、同意チェックを有効にしてください。', 'fa-triangle-exclamation', 'text-amber-500');
+                return;
+            }
+
+            if (isCanvasBlank()) {
+                showToast('手書き電子署名が空欄です。ご署名をお願いします。', 'fa-signature', 'text-amber-500');
+                return;
+            }
+
+            showToast('公式解約通知PDFを構成中...', 'fa-file-pdf', 'text-blue-400');
+
+            // 署名画像の取得
+            const sigImgData = canvas.toDataURL('image/png');
+
+            // 解約日変換
+            let formattedCancelDate = '';
+            const cParts = clDate.split('-');
+            if (cParts.length === 3) formattedCancelDate = `${cParts[0]}年${parseInt(cParts[1], 10)}月${parseInt(cParts[2], 10)}日`;
+
+            const template = document.getElementById('pdfPrintTemplate');
+            const now = new Date();
+            const dateStr = `${now.getFullYear()}年${now.getMonth() + 1}月${now.getDate()}日 ${now.getHours()}時${now.getMinutes()}分`;
+
+            template.innerHTML = `
+                <div style="border-bottom: 3px solid #d97706; padding-bottom: 12px; margin-bottom: 25px;">
+                    <p style="font-size: 13px; color: #d97706; font-weight: bold; margin: 0;">株式会社ケイズホーム 御中 管理窓口 提出用解約通知書</p>
+                    <h1 style="font-size: 24px; font-weight: bold; color: #1f2937; margin: 5px 0 0 0;">賃貸借契約解約通知書 (退去届)</h1>
+                </div>
+
+                <p style="font-size:12px; line-height:1.6; color:#4b5563; margin-bottom:20px;">
+                    私は、本賃貸借契約を解約し、<strong>${formattedCancelDate}</strong> までに物件を完全に明け渡しますので、その旨、御社から賃貸人にご連絡下さい。尚、万が一、明け渡しが遅延する場合は、理由の如何を問わず、私の責めによる損害を全額賠償いたします。
+                </p>
+
+                <h3 style="font-size: 14px; font-weight: bold; color: #d97706; margin-bottom: 10px; border-left: 4px solid #d97706; padding-left: 8px;">1. 解約物件および賃借人情報</h3>
+                <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
+                    <tr>
+                        <th style="width: 20%; background-color: #f3f4f6; border: 1px solid #d1d5db; padding: 8px; font-size: 11px; text-align: left;">解約物件名</th>
+                        <td style="width: 45%; border: 1px solid #d1d5db; padding: 8px; font-size: 12px; font-weight: bold;">${clProp}</td>
+                        <th style="width: 15%; background-color: #f3f4f6; border: 1px solid #d1d5db; padding: 8px; font-size: 11px; text-align: left;">号室</th>
+                        <td style="width: 20%; border: 1px solid #d1d5db; padding: 8px; font-size: 12px; font-weight: bold;">${clRoom}号室</td>
+                    </tr>
+                    <tr>
+                        <th style="background-color: #f3f4f6; border: 1px solid #d1d5db; padding: 8px; font-size: 11px; text-align: left;">賃借人(氏名)</th>
+                        <td style="border: 1px solid #d1d5db; padding: 8px; font-size: 12px; font-weight: bold;" colspan="3">${clName} 様</td>
+                    </tr>
+                    <tr>
+                        <th style="background-color: #f3f4f6; border: 1px solid #d1d5db; padding: 8px; font-size: 11px; text-align: left;">明け渡し予定日</th>
+                        <td style="border: 1px solid #d1d5db; padding: 8px; font-size: 12px; font-weight: bold; color: #b45309;">${formattedCancelDate}</td>
+                        <th style="background-color: #f3f4f6; border: 1px solid #d1d5db; padding: 8px; font-size: 11px; text-align: left;">立会い希望時間</th>
+                        <td style="border: 1px solid #d1d5db; padding: 8px; font-size: 12px; font-weight: bold; color: #b45309;">${clTime}</td>
+                    </tr>
+                    <tr>
+                        <th style="background-color: #f3f4f6; border: 1px solid #d1d5db; padding: 8px; font-size: 11px; text-align: left;">移転先新住所</th>
+                        <td style="border: 1px solid #d1d5db; padding: 8px; font-size: 11px;" colspan="3">${clNewAddr}</td>
+                    </tr>
+                    <tr>
+                        <th style="background-color: #f3f4f6; border: 1px solid #d1d5db; padding: 8px; font-size: 11px; text-align: left;">ご連絡先電話番号</th>
+                        <td style="border: 1px solid #d1d5db; padding: 8px; font-size: 11px;">${clTel}</td>
+                        <th style="background-color: #f3f4f6; border: 1px solid #d1d5db; padding: 8px; font-size: 11px; text-align: left;">勤務先情報</th>
+                        <td style="border: 1px solid #d1d5db; padding: 8px; font-size: 10px;">${clWork} (TEL: ${clWorkTel})</td>
+                    </tr>
+                </table>
+
+                <h3 style="font-size: 14px; font-weight: bold; color: #d97706; margin-bottom: 10px; border-left: 4px solid #d97706; padding-left: 8px;">2. ご契約条件の確認</h3>
+                <table style="width: 100%; border-collapse: collapse; margin-bottom: 20px;">
+                    <tr>
+                        <th style="width: 20%; background-color: #f3f4f6; border: 1px solid #d1d5db; padding: 8px; font-size: 11px; text-align: left;">お預り敷金等</th>
+                        <td style="border: 1px solid #d1d5db; padding: 8px; font-size: 11px;" colspan="3">
+                            ${depositType} ${depositType === '敷金あり' ? `（敷金金額： ${depositAmt}）` : ''}
+                        </td>
+                    </tr>
+                    <tr>
+                        <th style="background-color: #f3f4f6; border: 1px solid #d1d5db; padding: 8px; font-size: 11px; text-align: left;">お支払い内訳</th>
+                        <td style="border: 1px solid #d1d5db; padding: 8px; font-size: 10px;" colspan="3">
+                            賃料管理費: ${feeRent}円 | 駐車場等: ${feePark}円 | 家賃保証: ${feeGuar}円 | 火災保険: ${feeIns}円 | 24Hサポート: ${feeSupport}円 | 他: ${feeOther}円
+                        </td>
+                    </tr>
+                    <tr>
+                        <th style="background-color: #f3f4f6; border: 1px solid #d1d5db; padding: 8px; font-size: 11px; text-align: left;">お支払い方法</th>
+                        <td style="width: 30%; border: 1px solid #d1d5db; padding: 8px; font-size: 11px;">${payType}</td>
+                        <th style="width: 20%; background-color: #f3f4f6; border: 1px solid #d1d5db; padding: 8px; font-size: 11px; text-align: left;">お支払い月額合計</th>
+                        <td style="width: 30%; border: 1px solid #d1d5db; padding: 8px; font-size: 12px; font-weight: bold; color: #d97706;">${feeTotal}</td>
+                    </tr>
+                </table>
+
+                <h3 style="font-size: 14px; font-weight: bold; color: #d97706; margin-bottom: 10px; border-left: 4px solid #d97706; padding-left: 8px;">3. 敷金等ご返金口座</h3>
+                <table style="width: 100%; border-collapse: collapse; margin-bottom: 25px;">
+                    <tr>
+                        <th style="width: 20%; background-color: #f3f4f6; border: 1px solid #d1d5db; padding: 8px; font-size: 11px; text-align: left;">返金先金融機関</th>
+                        <td style="width: 30%; border: 1px solid #d1d5db; padding: 8px; font-size: 11px; font-weight: bold;">${clBank} ${clBankBranch}</td>
+                        <th style="width: 15%; background-color: #f3f4f6; border: 1px solid #d1d5db; padding: 8px; font-size: 11px; text-align: left;">口座種別</th>
+                        <td style="width: 35%; border: 1px solid #d1d5db; padding: 8px; font-size: 11px;">${clBankType}</td>
+                    </tr>
+                    <tr>
+                        <th style="background-color: #f3f4f6; border: 1px solid #d1d5db; padding: 8px; font-size: 11px; text-align: left;">口座番号</th>
+                        <td style="border: 1px solid #d1d5db; padding: 8px; font-size: 11px; font-weight: bold;">${clBankAccNo}</td>
+                        <th style="background-color: #f3f4f6; border: 1px solid #d1d5db; padding: 8px; font-size: 11px; text-align: left;">口座名義 (フリガナ)</th>
+                        <td style="border: 1px solid #d1d5db; padding: 8px; font-size: 11px; font-weight: bold;">${clBankAccName}</td>
+                    </tr>
+                </table>
+
+                <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:20px; border-top:1px solid #e5e7eb; padding-top:20px;">
+                    <div style="width:65%;">
+                        <span style="font-size:11px; font-weight:bold; color:#7f1d1d;">【同意確認状況】</span>
+                        <p style="font-size:10px; line-height:1.4; color:#7f1d1d; margin:4px 0 0 0;">
+                            本書重要確認事項（1〜6）を確認・了解のうえ、契約者本人の自由な意志表明として賃貸借契約の解約手続を通知することに同意済み。
+                        </p>
+                        <p style="font-size:10px; color:#4b5563; margin-top:10px;">
+                            ※立会い希望時間に変更等が発生する場合は折り返し管理会社より連絡が入る旨を承諾済み。<br>
+                            送信元端末IP・日時、手書き署名暗号データ：確認ログ記録済み<br>
+                            作成日時: ${dateStr}
+                        </p>
+                    </div>
+                    <div style="width:30%; text-align:center;">
+                        <span style="font-size:11px; font-weight:bold; color:#374151; display:block; margin-bottom:5px;">賃借人 手書き署名</span>
+                        <div style="border:1px solid #d1d5db; border-radius:6px; background-color:#fafafa; padding:5px; height:80px; display:flex; align-items:center; justify-content:center; overflow:hidden;">
+                            <img src="${sigImgData}" style="max-width:100%; max-height:100%; object-fit:contain;">
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // PDF生成開始
+            const fname = `【ケイズホーム宛】解約通知書_${clProp}_${clRoom}号室_${clName}.pdf`;
+            const opt = {
+                margin: 10,
+                filename: fname,
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2.5, useCORS: true, logging: false },
+                jsPDF: { unit: 'mm', format: 'a4', orientation: 'portrait' }
+            };
+
+            html2pdf().from(template).set(opt).save().then(() => {
+                showToast('解約通知書PDFを保存しました！', 'fa-circle-check', 'text-amber-400');
+                
+                const mSubject = `【解約通知書（退去予告）】${clProp}_${clRoom}号室_${clName}`;
+                const mBody = `株式会社ケイズホーム 御中\n管理窓口 担当者 様\n\n賃貸借契約の解約通知（退去届）を提出いたします。\n手書き署名等を記入した解約通知届のPDF書類を作成しましたので、メールに添付のうえ送信いたします。\n\nお手数おかけいたしますが、受領および今後の退去立ち会い手続きについてご連絡をお待ちしております。\n\n■ 解約物件情報\n・物件名：${clProp}\n・号室：${clRoom}号室\n・賃借人名：${clName}様\n・明け渡し（退去）予定日：${formattedCancelDate}\n・退去立会い希望時間：${clTime}\n  ※希望時間に変更がある場合、管理会社より折り返しご連絡をいただく旨を承諾済み。\n・移転先住所：${clNewAddr}\n・連絡先：${clTel}\n\n■ 敷金等返金先口座\n・金融機関：${clBank}銀行 ${clBankBranch}支店\n・預金種別・番号：${clBankType} ${clBankAccNo}\n・名義人フリガナ：${clBankAccName}\n\n--------------------------------------------------\n※本メールに、電子署名済みの「解約通知書PDF」を添付して送信いたします。\nお受け取りのほどよろしくお願い申し上げます。\n`;
+
+                openMailModal(mSubject, mBody, 'amber');
+            });
+        }
+
+        // 共通メール立ち上げモーダル
+        function openMailModal(subject, body, theme) {
+            const modal = document.getElementById('mailModal');
+            const content = document.getElementById('modalContent');
+            const title = document.getElementById('modalTitle');
+            const icon = document.getElementById('modalIcon');
+            const banner = document.getElementById('modalBanner');
+            const launchBtn = document.getElementById('launchMailBtn');
+
+            // 件名・本文セット
+            document.getElementById('mailSubjectPreview').textContent = subject;
+            document.getElementById('mailBodyPreview').value = body;
+
+            // mailtoURL作成
+            const escapedSubject = encodeURIComponent(subject);
+            const escapedBody = encodeURIComponent(body);
+            const mailtoUrl = `mailto:${destEmailAddress}?subject=${escapedSubject}&body=${escapedBody}`;
+            launchBtn.href = mailtoUrl;
+
+            // テーマ毎の着色変更
+            if (theme === 'emerald') {
+                title.textContent = '不具合報告書PDFの保存完了！';
+                icon.className = 'fa-solid fa-file-pdf text-emerald-500';
+                banner.className = 'bg-emerald-50 rounded-xl p-4 border border-emerald-200';
+                launchBtn.className = 'w-full sm:w-2/3 px-4 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-md hover:shadow-lg transition text-sm text-center flex items-center justify-center gap-2';
+            } else if (theme === 'sky') {
+                title.textContent = 'お困りごと相談PDFの保存完了！';
+                icon.className = 'fa-solid fa-file-pdf text-sky-500';
+                banner.className = 'bg-sky-50 rounded-xl p-4 border border-sky-200';
+                launchBtn.className = 'w-full sm:w-2/3 px-4 py-2.5 bg-sky-600 hover:bg-sky-700 text-white font-bold rounded-xl shadow-md hover:shadow-lg transition text-sm text-center flex items-center justify-center gap-2';
+            } else if (theme === 'amber') {
+                title.textContent = '解約通知書PDFの保存完了！';
+                icon.className = 'fa-solid fa-file-signature text-amber-500';
+                banner.className = 'bg-amber-50 rounded-xl p-4 border border-amber-200';
+                launchBtn.className = 'w-full sm:w-2/3 px-4 py-2.5 bg-amber-600 hover:bg-amber-700 text-white font-bold rounded-xl shadow-md hover:shadow-lg transition text-sm text-center flex items-center justify-center gap-2';
+            }
+
+            modal.classList.remove('hidden');
+            setTimeout(() => {
+                content.classList.remove('scale-95', 'opacity-0');
+                content.classList.add('scale-100', 'opacity-100');
+            }, 10);
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('mailModal');
+            const content = document.getElementById('modalContent');
+            content.classList.remove('scale-100', 'opacity-100');
+            content.classList.add('scale-95', 'opacity-0');
+            setTimeout(() => {
+                modal.classList.add('hidden');
+            }, 200);
+        }
+
+        function copyMailBody() {
+            const textarea = document.getElementById('mailBodyPreview');
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                const btnText = document.getElementById('copyBtnText');
+                btnText.textContent = "コピー完了！";
+                setTimeout(() => {
+                    btnText.textContent = "コピーする";
+                }, 2000);
+                showToast('メール本文をコピーしました！', 'fa-copy', 'text-emerald-400');
+            } catch (err) {
+                showToast('コピーに失敗しました。', 'fa-xmark', 'text-red-400');
+            }
+        }
+
+        function onMailSent() {
+            closeModal();
+            showToast('メールアプリを起動しました！PDFを添付して送信してください。', 'fa-paper-plane', 'text-emerald-400');
+        }
+    </script>
+</body>
+</html>
